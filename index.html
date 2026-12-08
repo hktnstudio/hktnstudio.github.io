@@ -4,63 +4,126 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>HKTN Studio</title>
-<meta name="description" content="HKTN Studio: sade, çevrimdışı çalışan, işe yarayan uygulamalar.">
+<meta name="description" content="HKTN Studio: simple, offline-first Android apps for learning and making.">
 <link rel="icon" href="logos/hktn.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#fafaf8;--fg:#111;--mut:#8a8a85;--line:#e6e6e1;--acc:#e5252a}
-@media (prefers-color-scheme:dark){:root{--bg:#0d0d0d;--fg:#f2f2ee;--mut:#777;--line:#222}}
+:root{--bg:#fbfbf9;--card:#fff;--fg:#0f0f10;--mut:#77777a;--line:#ebebe6;--acc:#e5252a;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.05)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b0b0c;--card:#141416;--fg:#f3f3f0;--mut:#8b8b90;--line:#232326;--sh:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme=dark]{--bg:#0b0b0c;--card:#141416;--fg:#f3f3f0;--mut:#8b8b90;--line:#232326;--sh:0 1px 2px rgba(0,0,0,.4)}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--fg);font:15px/1.6 ui-monospace,"JetBrains Mono",Consolas,monospace;padding:0 16px}
-main{max-width:760px;margin:0 auto;padding:72px 0 48px}
-header{display:flex;align-items:center;gap:16px;margin-bottom:56px}
-header img{width:48px;height:48px;border-radius:12px}
-h1{font-size:18px;font-weight:600;letter-spacing:.02em}
-header p{color:var(--mut);font-size:13px}
-h2{font-size:12px;font-weight:500;color:var(--mut);text-transform:uppercase;letter-spacing:.14em;margin:48px 0 8px}
-ul{list-style:none;border-top:1px solid var(--line)}
-li{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-li img,.mono{width:44px;height:44px;border-radius:11px;flex:none}
-.mono{display:grid;place-items:center;border:1px dashed var(--line);color:var(--mut);font-size:13px}
-.t{flex:1;min-width:0}
-.t b{font-weight:600}
-.t span{display:block;color:var(--mut);font-size:13px}
-a.tag,.tag{font-size:12px;white-space:nowrap;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:99px}
-a.tag:hover{border-color:var(--fg)}
-.soon{color:var(--mut)}
-.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}
-footer{margin-top:64px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.left{display:flex;align-items:center;gap:14px}
+select{appearance:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 28px 6px 10px;font:500 13px Inter,sans-serif;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:calc(100% - 14px) 52%,calc(100% - 10px) 52%;background-size:4px 4px;background-repeat:no-repeat}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none;color:inherit}
+.brand img{width:28px;height:28px;border-radius:7px}
+.navr a{color:var(--mut);text-decoration:none;font-size:14px;margin-left:20px}
+.navr a:hover{color:var(--fg)}
+.hero{padding:96px 0 72px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;right:-120px;top:-80px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(229,37,42,.18),transparent 65%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:var(--card)}
+.eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--acc)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.035em;font-weight:700;margin:22px 0 18px;max-width:780px}
+h1 em{font-style:normal;color:var(--acc)}
+.lead{font-size:18px;color:var(--mut);max-width:560px}
+.stats{display:flex;gap:40px;margin-top:40px;flex-wrap:wrap}
+.stats b{display:block;font-size:26px;letter-spacing:-.02em}
+.stats span{font-size:13px;color:var(--mut)}
+section{padding:40px 0}
+.sh{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.sh h2{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.sh span{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px;box-shadow:var(--sh);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--fg) 20%,var(--line))}
+.top{display:flex;gap:14px;align-items:center}
+.top img,.ph{width:56px;height:56px;border-radius:14px;flex:none}
+.ph{display:grid;place-items:center;border:1.5px dashed var(--line);color:var(--mut);font:500 14px "JetBrains Mono",monospace}
+.card h3{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.card p{color:var(--mut);font-size:14px;flex:1}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.pill{font-size:12px;font-weight:500;border-radius:99px;padding:5px 12px;text-decoration:none;white-space:nowrap}
+.live{background:var(--fg);color:var(--bg)}
+.live:hover{opacity:.85}
+.soon{border:1px solid var(--line);color:var(--mut)}
+.small{font-size:12px;color:var(--mut);text-decoration:none}
+.small:hover{color:var(--fg)}
+.soon-card{opacity:.82}
+footer{border-top:1px solid var(--line);margin-top:56px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:28px 20px;font-size:13px;color:var(--mut)}
 footer a{color:inherit}
+[dir=rtl] .hero:before{right:auto;left:-120px}
+[dir=rtl] .navr a{margin-left:0;margin-right:20px}
+@media(max-width:560px){.navr a:not(.c){display:none}.hero{padding:64px 0 48px}.stats{gap:24px}}
 </style>
 </head>
 <body>
-<main>
-<header>
-  <img src="logos/hktn.png" alt="HKTN Studio logosu">
-  <div><h1>HKTN Studio</h1><p>Sade araçlar. Çevrimdışı. Gereksiz hiçbir şey yok.</p></div>
-</header>
+<nav><div class="wrap">
+  <div class="left">
+    <select id="lang" aria-label="Language">
+      <option value="tr">🇹🇷 TR</option><option value="en">🇬🇧 EN</option><option value="es">🇪🇸 ES</option><option value="pt">🇧🇷 PT</option><option value="de">🇩🇪 DE</option><option value="fr">🇫🇷 FR</option><option value="ru">🇷🇺 RU</option><option value="ar">🇸🇦 AR</option>
+    </select>
+    <a class="brand" href="./"><img src="logos/hktn.png" alt="">HKTN Studio</a>
+  </div>
+  <div class="navr"><a href="#edu" data-i="n1"></a><a href="#make" data-i="n2"></a><a class="c" href="mailto:kulahaktan66@gmail.com" data-i="n3"></a></div>
+</div></nav>
 
-<h2>Eğitim</h2>
-<ul>
-  <li><img src="logos/kpss.png" alt=""><div class="t"><b>KPSS Arena</b><span>KPSS'ye oyun gibi hazırlan</span></div><a class="tag" href="https://play.google.com/store/apps/details?id=com.hktnstudio.kpssarena"><i class="dot"></i>Google Play</a></li>
-  <li><img src="logos/ehliyet.png" alt=""><div class="t"><b>Ehliyet Arena</b><span>Ehliyet sınavı soruları ve denemeler</span></div><span class="tag soon">Yakında</span></li>
-</ul>
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><i></i><span data-i="eb"></span></span>
+  <h1 data-i="h1"></h1>
+  <p class="lead" data-i="lead"></p>
+  <div class="stats">
+    <div><b>9</b><span data-i="s1"></span></div>
+    <div><b>2</b><span data-i="s2"></span></div>
+    <div><b>15</b><span data-i="s3"></span></div>
+  </div>
+</div></header>
 
-<h2>Günlük</h2>
-<ul>
-  <li><img src="logos/neonflip.png" alt=""><div class="t"><b>NeonFlip</b><span>Neon kart eşleştirme</span></div><a class="tag" href="https://play.google.com/store/apps/details?id=com.hktnstudio.neonflip"><i class="dot"></i>Google Play</a></li>
-</ul>
+<main class="wrap">
+<section id="edu">
+  <div class="sh"><h2 data-i="c1"></h2><span data-i="c1d"></span></div>
+  <div class="grid">
+    <div class="card"><div class="top"><img src="logos/kpss.png" alt=""><div><h3>KPSS Arena</h3></div></div><p data-i="kpss"></p><div class="foot"><a class="pill live" href="https://play.google.com/store/apps/details?id=com.hktnstudio.kpssarena">Google Play</a></div></div>
+    <div class="card soon-card"><div class="top"><img src="logos/ehliyet.png" alt=""><div><h3>Ehliyet Arena</h3></div></div><p data-i="ehl"></p><div class="foot"><span class="pill soon" data-i="soon"></span></div></div>
+    <div class="card"><div class="top"><img src="logos/neonflip.png" alt=""><div><h3>NeonFlip</h3></div></div><p data-i="neon"></p><div class="foot"><a class="pill live" href="https://play.google.com/store/apps/details?id=com.hktnstudio.neonflip">Google Play</a></div></div>
+  </div>
+</section>
 
-<h2>Üretim</h2>
-<ul>
-  <li><img src="logos/crewbook.png" alt=""><div class="t"><b>CrewBook</b><span>Ekip, iş ve yevmiye defteri</span></div><span class="tag soon">Yakında</span></li>
-  <li><img src="logos/laserkit.png" alt=""><div class="t"><b>LaserKit</b><span>Lazer atölyesi: fiyat, teklif, sipariş, SVG/DXF · <a href="laserkit/privacy.html" style="color:inherit">Gizlilik</a></span></div><span class="tag soon">Yakında</span></li>
-  <li><div class="mono">Kes</div><div class="t"><b>CutKit</b><span>Kesim planı ve fire hesabı</span></div><span class="tag soon">Yakında</span></li>
-  <li><div class="mono">Mt</div><div class="t"><b>MetalKit</b><span>Metal ağırlık, büküm ve maliyet</span></div><span class="tag soon">Yakında</span></li>
-  <li><div class="mono">Öl</div><div class="t"><b>Ölç</b><span>Sahada hızlı ölçü ve not</span></div><span class="tag soon">Yakında</span></li>
-  <li><div class="mono">Pro</div><div class="t"><b>HKTN Pro</b><span>Tüm üretim araçları tek hesapta</span></div><span class="tag soon">Yakında</span></li>
-</ul>
-
-<footer><span>© 2026 HKTN Studio</span><a href="mailto:kulahaktan66@gmail.com">İletişim</a></footer>
+<section id="make">
+  <div class="sh"><h2 data-i="c2"></h2><span data-i="c2d"></span></div>
+  <div class="grid">
+    <div class="card soon-card"><div class="top"><img src="logos/laserkit.png" alt=""><div><h3>LaserKit</h3></div></div><p data-i="laser"></p><div class="foot"><span class="pill soon" data-i="soon"></span><a class="small" href="laserkit/privacy.html" data-i="priv"></a></div></div>
+    <div class="card soon-card"><div class="top"><img src="logos/crewbook.png" alt=""><div><h3>CrewBook</h3></div></div><p data-i="crew"></p><div class="foot"><span class="pill soon" data-i="soon"></span></div></div>
+    <div class="card soon-card"><div class="top"><div class="ph">Cut</div><div><h3>CutKit</h3></div></div><p data-i="cut"></p><div class="foot"><span class="pill soon" data-i="soon"></span></div></div>
+    <div class="card soon-card"><div class="top"><div class="ph">Mt</div><div><h3>MetalKit</h3></div></div><p data-i="metal"></p><div class="foot"><span class="pill soon" data-i="soon"></span></div></div>
+    <div class="card soon-card"><div class="top"><div class="ph">mm</div><div><h3>MeasureKit</h3></div></div><p data-i="olc"></p><div class="foot"><span class="pill soon" data-i="soon"></span></div></div>
+    <div class="card soon-card"><div class="top"><div class="ph">Pro</div><div><h3>HKTN Pro</h3></div></div><p data-i="pro"></p><div class="foot"><span class="pill soon" data-i="soon"></span></div></div>
+  </div>
+</section>
 </main>
+
+<footer><div class="wrap"><span>© 2026 HKTN Studio</span><span><a href="mailto:kulahaktan66@gmail.com">kulahaktan66@gmail.com</a></span></div></footer>
+
+<script>
+const T={
+tr:{n1:"Eğitim",n2:"Üretim",n3:"İletişim",eb:"Tek kişilik bağımsız stüdyo",h1:"Sade araçlar. <em>Gerçek</em> işler için.",lead:"Öğrenmek ve üretmek için çevrimdışı çalışan, reklamsız ve hesap gerektirmeyen Android uygulamaları.",s1:"uygulama",s2:"yayında",s3:"dil desteği",c1:"Eğitim ve günlük",c1d:"Sınavlara hazırlık ve beyin oyunları",c2:"Üretim",c2d:"Atölye ve saha için araçlar",soon:"Yakında",priv:"Gizlilik",kpss:"KPSS'ye oyun gibi hazırlan: düellolar, denemeler ve günlük seriler.",ehl:"Ehliyet sınavı soruları, deneme sınavları ve konu anlatımı.",neon:"Neon kart eşleştirme ile hafızanı çalıştır.",laser:"Lazer atölyesi için fiyat, teklif PDF'i, sipariş panosu ve SVG/DXF parça üretici.",crew:"Ekip, iş ve yevmiye defteri; kim ne kadar çalıştı tek bakışta.",cut:"Levha ve çubuk kesim planı, fire hesabı.",metal:"Metal ağırlık, büküm ve maliyet hesabı.",olc:"Sahada hızlı ölçü alma ve not.",pro:"Tüm üretim araçları tek hesap ve tek abonelikte."},
+en:{n1:"Learning",n2:"Making",n3:"Contact",eb:"Independent one-person studio",h1:"Simple tools. For <em>real</em> work.",lead:"Offline-first Android apps for learning and making. No clutter, no forced accounts.",s1:"apps",s2:"live",s3:"languages",c1:"Learning & daily",c1d:"Exam prep and brain games",c2:"Making",c2d:"Tools for the workshop and the field",soon:"Coming soon",priv:"Privacy",kpss:"Prepare for Turkey's KPSS exam like a game: duels, mock tests and daily streaks.",ehl:"Driving licence exam questions, mock tests and lessons.",neon:"Train your memory with neon card matching.",laser:"Pricing, PDF quotes, order board and SVG/DXF part maker for laser shops.",crew:"Crew, jobs and daily wage book at a glance.",cut:"Sheet and bar cutting plans with waste calculation.",metal:"Metal weight, bending and cost calculator.",olc:"Quick on-site measurements and notes.",pro:"All making tools in one account and one subscription."},
+es:{n1:"Aprender",n2:"Fabricar",n3:"Contacto",eb:"Estudio independiente de una persona",h1:"Herramientas simples. Para trabajo <em>real</em>.",lead:"Apps Android que funcionan sin conexión para aprender y fabricar. Sin cuentas obligatorias.",s1:"apps",s2:"publicadas",s3:"idiomas",c1:"Aprender y diario",c1d:"Exámenes y juegos mentales",c2:"Fabricar",c2d:"Herramientas para taller y obra",soon:"Próximamente",priv:"Privacidad",kpss:"Prepara el examen KPSS como un juego: duelos, simulacros y rachas.",ehl:"Preguntas y simulacros del examen de conducir.",neon:"Entrena tu memoria con cartas neón.",laser:"Precios, presupuestos PDF, pedidos y piezas SVG/DXF para talleres láser.",crew:"Equipo, trabajos y jornales de un vistazo.",cut:"Planes de corte de tableros y barras con desperdicio.",metal:"Peso, plegado y coste de metal.",olc:"Medidas rápidas en obra.",pro:"Todas las herramientas en una cuenta y una suscripción."},
+pt:{n1:"Aprender",n2:"Fabricar",n3:"Contato",eb:"Estúdio independente de uma pessoa",h1:"Ferramentas simples. Para trabalho <em>real</em>.",lead:"Apps Android que funcionam offline para aprender e fabricar. Sem conta obrigatória.",s1:"apps",s2:"publicados",s3:"idiomas",c1:"Aprender e dia a dia",c1d:"Provas e jogos de memória",c2:"Fabricar",c2d:"Ferramentas para oficina e obra",soon:"Em breve",priv:"Privacidade",kpss:"Estude para o KPSS como um jogo: duelos, simulados e sequências.",ehl:"Questões e simulados da prova de habilitação.",neon:"Treine a memória com cartas neon.",laser:"Preço, orçamento PDF, pedidos e peças SVG/DXF para oficinas a laser.",crew:"Equipe, serviços e diárias num relance.",cut:"Plano de corte de chapas e barras com sobra.",metal:"Peso, dobra e custo de metal.",olc:"Medições rápidas na obra.",pro:"Todas as ferramentas numa conta e numa assinatura."},
+de:{n1:"Lernen",n2:"Herstellen",n3:"Kontakt",eb:"Unabhängiges Ein-Personen-Studio",h1:"Einfache Werkzeuge. Für <em>echte</em> Arbeit.",lead:"Offline-fähige Android-Apps zum Lernen und Herstellen. Kein Kontozwang.",s1:"Apps",s2:"live",s3:"Sprachen",c1:"Lernen & Alltag",c1d:"Prüfungen und Denkspiele",c2:"Herstellen",c2d:"Werkzeuge für Werkstatt und Baustelle",soon:"Demnächst",priv:"Datenschutz",kpss:"Lerne für die KPSS-Prüfung wie im Spiel: Duelle, Probetests, Serien.",ehl:"Führerschein-Prüfungsfragen und Probetests.",neon:"Trainiere dein Gedächtnis mit Neon-Karten.",laser:"Preise, PDF-Angebote, Auftragstafel und SVG/DXF-Teile für Laserwerkstätten.",crew:"Team, Aufträge und Tageslöhne auf einen Blick.",cut:"Zuschnittpläne für Platten und Stangen mit Verschnitt.",metal:"Metallgewicht, Biegen und Kosten.",olc:"Schnelles Messen vor Ort.",pro:"Alle Werkzeuge in einem Konto und einem Abo."},
+fr:{n1:"Apprendre",n2:"Fabriquer",n3:"Contact",eb:"Studio indépendant d'une personne",h1:"Des outils simples. Pour du <em>vrai</em> travail.",lead:"Des apps Android hors ligne pour apprendre et fabriquer. Aucun compte obligatoire.",s1:"apps",s2:"en ligne",s3:"langues",c1:"Apprendre & quotidien",c1d:"Examens et jeux de mémoire",c2:"Fabriquer",c2d:"Outils pour l'atelier et le chantier",soon:"Bientôt",priv:"Confidentialité",kpss:"Préparez le KPSS comme un jeu : duels, examens blancs, séries.",ehl:"Questions et examens blancs du permis de conduire.",neon:"Entraînez votre mémoire avec des cartes néon.",laser:"Prix, devis PDF, commandes et pièces SVG/DXF pour ateliers laser.",crew:"Équipe, chantiers et journées en un coup d'œil.",cut:"Plans de découpe de panneaux et barres avec chutes.",metal:"Poids, pliage et coût du métal.",olc:"Mesures rapides sur chantier.",pro:"Tous les outils dans un compte et un abonnement."},
+ru:{n1:"Обучение",n2:"Производство",n3:"Контакты",eb:"Независимая студия одного человека",h1:"Простые инструменты. Для <em>настоящей</em> работы.",lead:"Android-приложения для учёбы и производства, работают без интернета. Без обязательного аккаунта.",s1:"приложений",s2:"в магазине",s3:"языков",c1:"Учёба и досуг",c1d:"Экзамены и игры на память",c2:"Производство",c2d:"Инструменты для мастерской и объекта",soon:"Скоро",priv:"Конфиденциальность",kpss:"Готовься к экзамену KPSS как к игре: дуэли, пробные тесты, серии.",ehl:"Вопросы и пробные экзамены на права.",neon:"Тренируй память с неоновыми карточками.",laser:"Цены, КП в PDF, заказы и детали SVG/DXF для лазерных мастерских.",crew:"Бригада, работы и оплата за день в одном месте.",cut:"Раскрой листов и прутков с учётом отходов.",metal:"Вес, гибка и стоимость металла.",olc:"Быстрые замеры на объекте.",pro:"Все инструменты в одном аккаунте и одной подписке."},
+ar:{n1:"التعلّم",n2:"التصنيع",n3:"تواصل",eb:"استوديو مستقل يديره شخص واحد",h1:"أدوات بسيطة. لعمل <em>حقيقي</em>.",lead:"تطبيقات أندرويد تعمل دون إنترنت للتعلّم والتصنيع. دون حساب إلزامي.",s1:"تطبيقات",s2:"منشورة",s3:"لغة",c1:"التعلّم واليوميات",c1d:"الامتحانات وألعاب الذاكرة",c2:"التصنيع",c2d:"أدوات للورشة والموقع",soon:"قريبًا",priv:"الخصوصية",kpss:"استعد لامتحان KPSS كأنه لعبة: مبارزات واختبارات وسلاسل يومية.",ehl:"أسئلة واختبارات تجريبية لرخصة القيادة.",neon:"درّب ذاكرتك بمطابقة بطاقات النيون.",laser:"تسعير وعروض PDF ولوحة طلبات وقطع SVG/DXF لورش الليزر.",crew:"الفريق والأعمال والأجور اليومية بنظرة واحدة.",cut:"خطط قص الألواح والقضبان مع حساب الهدر.",metal:"وزن المعادن والثني والتكلفة.",olc:"قياسات سريعة في الموقع.",pro:"كل الأدوات بحساب واحد واشتراك واحد."}};
+const sel=document.getElementById("lang");
+function setLang(l){const d=T[l]||T.en;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(e=>{e.innerHTML=d[e.dataset.i]});sel.value=l;try{localStorage.setItem("lang",l)}catch(e){}}
+let start="tr";try{start=localStorage.getItem("lang")||((navigator.language||"tr").slice(0,2))}catch(e){}
+if(!T[start])start="en";
+sel.onchange=()=>setLang(sel.value);setLang(start);
+</script>
 </body>
 </html>
