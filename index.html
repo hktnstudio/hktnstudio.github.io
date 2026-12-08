@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HKTN Studio</title>
+<meta name="description" content="HKTN Studio: sade, çevrimdışı çalışan, işe yarayan uygulamalar.">
+<link rel="icon" href="logos/hktn.png">
+<style>
+:root{--bg:#fafaf8;--fg:#111;--mut:#8a8a85;--line:#e6e6e1;--acc:#e5252a}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0d;--fg:#f2f2ee;--mut:#777;--line:#222}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font:15px/1.6 ui-monospace,"JetBrains Mono",Consolas,monospace;padding:0 16px}
+main{max-width:760px;margin:0 auto;padding:72px 0 48px}
+header{display:flex;align-items:center;gap:16px;margin-bottom:56px}
+header img{width:48px;height:48px;border-radius:12px}
+h1{font-size:18px;font-weight:600;letter-spacing:.02em}
+header p{color:var(--mut);font-size:13px}
+h2{font-size:12px;font-weight:500;color:var(--mut);text-transform:uppercase;letter-spacing:.14em;margin:48px 0 8px}
+ul{list-style:none;border-top:1px solid var(--line)}
+li{display:flex;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+li img,.mono{width:44px;height:44px;border-radius:11px;flex:none}
+.mono{display:grid;place-items:center;border:1px dashed var(--line);color:var(--mut);font-size:13px}
+.t{flex:1;min-width:0}
+.t b{font-weight:600}
+.t span{display:block;color:var(--mut);font-size:13px}
+a.tag,.tag{font-size:12px;white-space:nowrap;color:var(--fg);text-decoration:none;border:1px solid var(--line);padding:3px 10px;border-radius:99px}
+a.tag:hover{border-color:var(--fg)}
+.soon{color:var(--mut)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acc);margin-right:6px;vertical-align:middle}
+footer{margin-top:64px;color:var(--mut);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <img src="logos/hktn.png" alt="HKTN Studio logosu">
+  <div><h1>HKTN Studio</h1><p>Sade araçlar. Çevrimdışı. Gereksiz hiçbir şey yok.</p></div>
+</header>
+
+<h2>Eğitim</h2>
+<ul>
+  <li><img src="logos/kpss.png" alt=""><div class="t"><b>KPSS Arena</b><span>KPSS'ye oyun gibi hazırlan</span></div><a class="tag" href="https://play.google.com/store/apps/details?id=com.hktnstudio.kpssarena"><i class="dot"></i>Google Play</a></li>
+  <li><img src="logos/ehliyet.png" alt=""><div class="t"><b>Ehliyet Arena</b><span>Ehliyet sınavı soruları ve denemeler</span></div><span class="tag soon">Yakında</span></li>
+</ul>
+
+<h2>Günlük</h2>
+<ul>
+  <li><img src="logos/neonflip.png" alt=""><div class="t"><b>NeonFlip</b><span>Neon kart eşleştirme</span></div><a class="tag" href="https://play.google.com/store/apps/details?id=com.hktnstudio.neonflip"><i class="dot"></i>Google Play</a></li>
+</ul>
+
+<h2>Üretim</h2>
+<ul>
+  <li><img src="logos/crewbook.png" alt=""><div class="t"><b>CrewBook</b><span>Ekip, iş ve yevmiye defteri</span></div><span class="tag soon">Yakında</span></li>
+  <li><img src="logos/laserkit.png" alt=""><div class="t"><b>LaserKit</b><span>Lazer atölyesi: fiyat, teklif, sipariş, SVG/DXF · <a href="laserkit/privacy.html" style="color:inherit">Gizlilik</a></span></div><span class="tag soon">Yakında</span></li>
+  <li><div class="mono">Kes</div><div class="t"><b>CutKit</b><span>Kesim planı ve fire hesabı</span></div><span class="tag soon">Yakında</span></li>
+  <li><div class="mono">Mt</div><div class="t"><b>MetalKit</b><span>Metal ağırlık, büküm ve maliyet</span></div><span class="tag soon">Yakında</span></li>
+  <li><div class="mono">Öl</div><div class="t"><b>Ölç</b><span>Sahada hızlı ölçü ve not</span></div><span class="tag soon">Yakında</span></li>
+  <li><div class="mono">Pro</div><div class="t"><b>HKTN Pro</b><span>Tüm üretim araçları tek hesapta</span></div><span class="tag soon">Yakında</span></li>
+</ul>
+
+<footer><span>© 2026 HKTN Studio</span><a href="mailto:kulahaktan66@gmail.com">İletişim</a></footer>
+</main>
+</body>
+</html>
